@@ -422,3 +422,20 @@ ul.emph .pts {
 /* Brief sit-in grids: the instructor whose section it is, and the helper. */
 .bmain { color: #212529; }
 .bhelp { color: #c25708; }
+
+/* Sidebar: show the Forges as a flat, always-open list (no collapsible "Forges" header) */
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container { display: none; }
+#quarto-sidebar .sidebar-section.collapse { display: block !important; height: auto !important; visibility: visible !important; }
+#quarto-sidebar .sidebar-section.depth1 { padding-left: 0; }
+
+/* Tables that must not wrap inside cells; scroll sideways on narrow screens. */
+.nowrap { overflow-x: auto; }
+.nowrap table { width: auto; }
+.nowrap td, .nowrap th { white-space: nowrap; }
+
+/* TEE proctor table: a rule where each proctor starts, a heavier one where each day starts. */
+.tee td.num, .tee th.num { text-align: right; }
+.tee th, .tee td { padding: 0.2rem 0.8rem 0.2rem 0; }
+.tee thead th { border-bottom: 2px solid #333; }
+.tee tr.pgrp td { border-top: 1px solid #bbb; }
+.tee tr.dgrp td { border-top: 2px solid #333; }
