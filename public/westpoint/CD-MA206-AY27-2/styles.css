@@ -1,0 +1,441 @@
+/* Sidebar forge link styling — applied by sidebar-format.js */
+.forge-label {
+  font-weight: 700;
+  display: block;
+}
+.forge-topic {
+  font-weight: 400;
+  font-size: 0.85em;
+  opacity: 0.8;
+  display: block;
+}
+
+/* Teaching slate: color instructor names by development team.
+   Blue/orange chosen to stay distinguishable for red-green color vision deficiency. */
+.t1 { color: #1f5fa8; font-weight: 600; }
+.t2 { color: #c25708; font-weight: 600; }
+
+.team-key {
+  font-size: 0.85em;
+  margin-bottom: 0.4rem;
+}
+
+/* Tighten vertical rhythm in a bullet list. Loose lists (any item containing a
+   block element) get wrapped in <p>, which is where most of the gap comes from. */
+.tight ul { margin-bottom: 0.3rem; }
+.tight li { margin-bottom: 0.1rem; }
+.tight li > p { margin-top: 0; margin-bottom: 0.15rem; }
+
+/* Coverage grid: a slot the section does not meet, so no name is needed there. */
+.nc {
+  color: #9aa3ad;
+  font-size: 0.8em;
+}
+
+/* Discussion flag: a point to stop and talk through, not just read past.
+   Deep red, distinct from the blue/orange team colors. */
+.flag {
+  color: #a11b1b;
+  font-weight: 700;
+}
+
+/* Cropped calendar strips: the crops have no outer frame of their own, so give
+   each one a border and real separation or they read as one continuous table. */
+img.cal-strip {
+  border: 2px solid #333;
+  display: block;
+  margin: 1.25rem 0;
+}
+
+/* Forge emphasis list: concept, example, and the exam item it earns points on.
+   Left rule carries the accent so the text can stay in ink tokens. */
+ul.emph {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.9rem 0 1.2rem;
+}
+ul.emph > li {
+  border-left: 3px solid #1f5fa8;
+  background: #f7f9fc;
+  border-radius: 0 4px 4px 0;
+  padding: 0.5rem 0.85rem 0.55rem;
+  margin-bottom: 0.55rem;
+  overflow: hidden;
+}
+ul.emph .con { font-weight: 700; color: #1f2937; }
+ul.emph .ex {
+  display: block;
+  margin-top: 0.25rem;
+  color: #5a6472;
+  font-size: 0.93em;
+}
+ul.emph .pts {
+  float: right;
+  margin-left: 0.75rem;
+  font-size: 0.75em;
+  font-weight: 600;
+  color: #55606f;
+  background: #e6ebf2;
+  border-radius: 10px;
+  padding: 0.1rem 0.55rem;
+  white-space: nowrap;
+}
+
+/* Semester progress bars: where we are in the calendar, and how much of the
+   1000 points is already in the gradebook. Blue = time, orange = points, so the
+   two bars stay distinguishable at a glance and match the team color pair. */
+.pbar-wrap { margin: 0.5rem 0 1.1rem; }
+.pbar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.9em;
+  margin-bottom: 0.25rem;
+}
+.pbar-head .pbar-name { font-weight: 700; color: #1f2937; }
+.pbar-head .pbar-val { color: #5a6472; }
+.pbar {
+  background: #e6ebf2;
+  border-radius: 8px;
+  height: 16px;
+  overflow: hidden;
+}
+.pbar > span {
+  display: block;
+  height: 100%;
+  background: #1f5fa8;
+}
+.pbar.pts > span { background: #c25708; }
+
+/* WebAssign enrollment: three lists side by side, compact. */
+.wa-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.wa-col { flex: 1 1 260px; min-width: 250px; }
+.wa-col h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.1rem 0;
+}
+.wa-col .wa-do {
+  font-size: 0.8rem;
+  color: #5a6472;
+  margin: 0 0 0.4rem 0;
+}
+.wa-col table {
+  font-size: 0.76rem;
+  width: 100%;
+  margin: 0;
+}
+.wa-col th, .wa-col td {
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+.wa-col th { border-bottom: 1px solid #c9d2de; }
+
+.wa-col h4.wa-gap { margin-top: 1.75rem; }
+
+/* Coverage plan: one row per meeting that needs a body, split into scannable
+   columns. Section and who is out recede, the open slot stands out. */
+.cov table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.2rem 0 1.4rem;
+  font-size: 0.93rem;
+}
+.cov table > :not(caption) > * > * {
+  padding: 0.3rem 0.75rem 0.3rem 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.cov thead th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a94a3;
+  border-bottom: 1px solid #adb5bd !important;
+}
+.cov tbody td { border-bottom: 1px solid #f1f3f5 !important; }
+.cov td.num { font-variant-numeric: tabular-nums; text-align: right; padding-right: 0.35rem; }
+.cov .cov-sec, .cov .cov-out { color: #5a6472; }
+.cov-tbd { color: #c25708; font-weight: 600; }
+
+/* Two way count table: narrow, centred, margins muted so the four interior
+   counts are what the eye lands on. */
+.twoway table {
+  width: auto;
+  margin: 0.2rem auto 1.4rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.twoway table > :not(caption) > * > * {
+  padding: 0.3rem 1.1rem;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.twoway thead th {
+  font-weight: 600;
+  color: #5a6472;
+  border-bottom: 1px solid #adb5bd !important;
+}
+.twoway tbody td { font-variant-numeric: tabular-nums; }
+.twoway tbody td:last-child,
+.twoway tbody tr:last-child td { color: #8a94a3; font-weight: 400; }
+.twoway tbody tr:last-child td { border-top: 1px solid #dee2e6 !important; }
+.twoway tbody tr:last-child td:first-child { color: #5a6472; }
+
+/* Coverage plan: settled absences fold up under the open table. */
+.cov-past { margin: 0.25rem 0 1rem; }
+.cov-past > summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #5a6472;
+  padding: 0.15rem 0;
+  list-style-position: outside;
+}
+.cov-past > summary:hover { color: #1f5fa8; }
+.cov-past[open] > summary { margin-bottom: 0.4rem; }
+.cov-past .cov { opacity: 0.85; }
+
+/* Coverage plan: who is free that period, and a rule between instructors. */
+.cov td.cov-avail {
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: #7a8595;
+  max-width: 15rem;
+}
+.cov tbody tr.cov-grp > td { border-top: 2px solid #adb5bd !important; }
+.cov-q { color: #c25708; font-weight: 700; padding-left: 0.1rem; }
+
+/* Counting quad chart: order matters against replacement. */
+.quad {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 0.4rem;
+  align-items: stretch;
+  margin: 1rem 0 0.75rem;
+}
+.quad-chead {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5a6472;
+  align-self: end;
+  padding-bottom: 0.15rem;
+}
+.quad-rhead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5a6472;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 0 0.15rem;
+}
+.quad-cell {
+  background: #f7f9fc;
+  border: 1px solid #dee2e6;
+  border-left: 3px solid #1f5fa8;
+  border-radius: 5px;
+  padding: 0.5rem 0.75rem 0.35rem;
+  text-align: center;
+}
+.quad-cell .quad-tag { display: none; }
+.quad-cell .quad-name {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+.quad-cell .quad-eg {
+  display: block;
+  font-size: 0.75rem;
+  color: #7a8595;
+  line-height: 1.3;
+}
+.quad-cell .math.display { margin: 0.15rem 0 0.3rem; }
+.quad-cell mjx-container[display="true"] { margin: 0.2rem 0 0.35rem !important; }
+.quad-off {
+  background: #fbfbfc;
+  border-style: dashed;
+  border-left: 3px dashed #adb5bd;
+}
+.quad-off .quad-name { color: #7a8595; font-weight: 600; }
+.quad-off mjx-container { opacity: 0.75; }
+
+/* Problem cards, stacked full width so each one reads on its own line. */
+.quad2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  align-items: stretch;
+  margin: 1rem 0 0.75rem;
+}
+/* Two cards meant to be read against each other sit side by side. */
+.quad2-2col { grid-template-columns: 1fr 1fr; }
+.quad-prob {
+  text-align: left;
+  padding: 0.6rem 0.85rem 0.7rem;
+}
+.quad-prob .quad-num {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7a8595;
+}
+.quad-prob .quad-name {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.2rem;
+}
+.quad-prob p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #1f2937;
+}
+
+@media (max-width: 620px) {
+  .quad2-2col { grid-template-columns: 1fr; }
+  .quad { grid-template-columns: 1fr; }
+  .quad-corner { display: none; }
+  .quad-chead { display: none; }
+  .quad-cell .quad-tag {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #7a8595;
+  }
+  .quad-rhead {
+    writing-mode: horizontal-tb;
+    transform: none;
+    justify-content: flex-start;
+    padding-top: 0.5rem;
+  }
+}
+
+/* Collapsible answer block. */
+.fold > details > summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f5fa8;
+  padding: 0.15rem 0;
+}
+.fold > details[open] > summary { margin-bottom: 0.5rem; }
+.fold > details {
+  border-left: 3px solid #dee2e6;
+  padding-left: 0.75rem;
+  margin: 0.75rem 0 1rem;
+}
+
+/* Before and after rule table: vertical rules so the general form and the
+   independence form read as separate columns. */
+.rulecols table > :not(caption) > * > * + * {
+  border-left: 1px solid #dee2e6 !important;
+}
+
+/* Presentation support: the instructor lay down grid with the helper named
+   underneath each section, so one cell answers "who is in this room". */
+.psup { display: flex; gap: 1.6rem; flex-wrap: wrap; margin: 0.4rem 0 1rem; }
+.psup table {
+  width: auto;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 0;
+}
+.psup table > :not(caption) > * > * {
+  padding: 0.25rem 0.55rem;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+  vertical-align: top;
+}
+.psup thead th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a94a3;
+  border-bottom: 1px solid #adb5bd !important;
+}
+.psup thead th:first-child { color: #5a6472; text-transform: none; letter-spacing: 0; }
+.psup tbody td { border-bottom: 1px solid #f1f3f5 !important; }
+.psup tbody th {
+  font-weight: 600;
+  color: #5a6472;
+  border-bottom: 1px solid #f1f3f5 !important;
+  text-align: center;
+  padding: 0.25rem 0.55rem;
+}
+/* The helper sits under the instructor, quieter, so the grid still reads as
+   the lay down first and the support assignment second. */
+.psup .psup-help {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #7a8595;
+  line-height: 1.2;
+}
+.psup .psup-help::before { content: "+ "; color: #adb5bd; }
+.psup td.psup-empty { border-bottom: 1px solid #f8f9fa !important; }
+.psup-note { font-size: 0.75rem; color: #7a8595; margin: -0.4rem 0 1.2rem; }
+
+/* Display math that reads better flush left than centered. */
+.math-left mjx-container[display="true"],
+.math-left .math.display {
+  text-align: left !important;
+  margin-left: 0 !important;
+}
+.math-left mjx-container[display="true"] > svg,
+.math-left mjx-container[display="true"] > mjx-math {
+  margin-left: 0 !important;
+}
+
+/* Worked example answers: shown under each question in a different color. */
+.ans {
+  color: #1b7a3e;
+  border-left: 3px solid #1b7a3e;
+  padding-left: 0.75rem;
+  margin: 0.25rem 0 1rem;
+}
+
+/* Brief sit-in grids: the instructor whose section it is, and the helper. */
+.bmain { color: #212529; }
+.bhelp { color: #c25708; }
+
+/* Sidebar: show the Forges as a flat, always-open list (no collapsible "Forges" header) */
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container { display: none; }
+#quarto-sidebar .sidebar-section.collapse { display: block !important; height: auto !important; visibility: visible !important; }
+#quarto-sidebar .sidebar-section.depth1 { padding-left: 0; }
+
+/* Tables that must not wrap inside cells; scroll sideways on narrow screens. */
+.nowrap { overflow-x: auto; }
+.nowrap table { width: auto; }
+.nowrap td, .nowrap th { white-space: nowrap; }
+
+/* TEE proctor table: a rule where each proctor starts, a heavier one where each day starts. */
+.tee td.num, .tee th.num { text-align: right; }
+.tee th, .tee td { padding: 0.2rem 0.8rem 0.2rem 0; }
+.tee thead th { border-bottom: 2px solid #333; }
+.tee tr.pgrp td { border-top: 1px solid #bbb; }
+.tee tr.dgrp td { border-top: 2px solid #333; }
